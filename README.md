@@ -4,7 +4,7 @@ Use this package when you need the algorithm identifiers RFC 5758 defines for EC
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence).
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
 ## Install
 
