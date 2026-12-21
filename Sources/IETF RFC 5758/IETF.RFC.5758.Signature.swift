@@ -9,17 +9,17 @@ extension IETF.RFC.`5758` {
         case ecdsaWithSHA256
         case ecdsaWithSHA384
         case ecdsaWithSHA512
-
-        static let oidDsaWithSHA224: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 1]
-        static let oidDsaWithSHA256: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 2]
-        static let oidEcdsaWithSHA224: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 1]
-        static let oidEcdsaWithSHA256: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 2]
-        static let oidEcdsaWithSHA384: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 3]
-        static let oidEcdsaWithSHA512: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 4]
     }
 }
 
 extension IETF.RFC.`5758`.Signature {
+    static let oidDsaWithSHA224: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 1]
+    static let oidDsaWithSHA256: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 2]
+    static let oidEcdsaWithSHA224: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 1]
+    static let oidEcdsaWithSHA256: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 2]
+    static let oidEcdsaWithSHA384: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 3]
+    static let oidEcdsaWithSHA512: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 4]
+
     public var objectIdentifier: ISO.`8824`.ObjectIdentifier {
         switch self {
         case .dsaWithSHA224: Self.oidDsaWithSHA224

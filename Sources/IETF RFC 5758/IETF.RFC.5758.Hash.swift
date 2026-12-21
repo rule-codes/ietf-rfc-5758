@@ -8,15 +8,15 @@ extension IETF.RFC.`5758` {
         case sha256
         case sha384
         case sha512
-
-        static let oidSha224: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 4]
-        static let oidSha256: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 1]
-        static let oidSha384: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 2]
-        static let oidSha512: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 3]
     }
 }
 
 extension IETF.RFC.`5758`.Hash {
+    static let oidSha224: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 4]
+    static let oidSha256: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 1]
+    static let oidSha384: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 2]
+    static let oidSha512: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 2, 3]
+
     public var objectIdentifier: ISO.`8824`.ObjectIdentifier {
         switch self {
         case .sha224: Self.oidSha224
