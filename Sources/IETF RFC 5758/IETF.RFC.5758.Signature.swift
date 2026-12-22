@@ -2,7 +2,7 @@ public import IETF_RFC_5280
 public import ISO_8824
 
 extension IETF.RFC.`5758` {
-    @frozen public enum Signature: Hashable, Sendable, CaseIterable {
+    @frozen public enum Signature: Hashable, CaseIterable {
         case dsaWithSHA224
         case dsaWithSHA256
         case ecdsaWithSHA224

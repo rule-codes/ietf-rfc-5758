@@ -3,7 +3,7 @@ public import ISO_8824
 import ISO_8825
 
 extension IETF.RFC.`5758` {
-    @frozen public enum Hash: Hashable, Sendable, CaseIterable {
+    @frozen public enum Hash: Hashable, CaseIterable {
         case sha224
         case sha256
         case sha384
