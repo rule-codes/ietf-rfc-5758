@@ -1,6 +1,6 @@
 import IETF_RFC_5280
-import ISO_8824
-import ISO_8825
+import ISO_8824_1
+import ISO_8825_1
 import Testing
 
 @testable import IETF_RFC_5758
@@ -12,8 +12,8 @@ extension `IETF.RFC.5758 Tests` {
     @Suite struct `Hash` {}
 }
 
-func der(_ identifier: IETF.RFC.`5280`.AlgorithmIdentifier) throws(ISO.`8824`.Error) -> [UInt8] {
-    var serializer = ISO.`8825`.DER.Serializer()
+func der(_ identifier: IETF.RFC.`5280`.AlgorithmIdentifier) throws(ISO.`8824`.`1`.Error) -> [UInt8] {
+    var serializer = ISO.`8825`.`1`.DER.Serializer()
     try serializer.serialize(identifier)
     return serializer.serializedBytes
 }
@@ -41,15 +41,15 @@ extension `IETF.RFC.5758 Tests`.`Signature` {
     func `A signature with parameters is refused`() throws {
         let identifier = IETF.RFC.`5280`.AlgorithmIdentifier(
             algorithm: IETF.RFC.`5758`.Signature.ecdsaWithSHA256.objectIdentifier,
-            parameters: try ISO.`8825`.`Any`(erasing: ISO.`8824`.Null())
+            parameters: try ISO.`8825`.`1`.`Any`(erasing: ISO.`8824`.`1`.Null())
         )
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5758`.Signature(identifier) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5758`.Signature(identifier) }
     }
 
     @Test
     func `An unknown algorithm is refused`() {
         let identifier = IETF.RFC.`5280`.AlgorithmIdentifier(algorithm: [1, 2, 840, 10_045, 4, 1])
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5758`.Signature(identifier) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5758`.Signature(identifier) }
     }
 
     @Test
@@ -67,7 +67,7 @@ extension `IETF.RFC.5758 Tests`.`Hash` {
         let absent = IETF.RFC.`5280`.AlgorithmIdentifier(algorithm: [2, 16, 840, 1, 101, 3, 4, 2, 1])
         let null = IETF.RFC.`5280`.AlgorithmIdentifier(
             algorithm: [2, 16, 840, 1, 101, 3, 4, 2, 1],
-            parameters: try ISO.`8825`.`Any`(erasing: ISO.`8824`.Null())
+            parameters: try ISO.`8825`.`1`.`Any`(erasing: ISO.`8824`.`1`.Null())
         )
         #expect(try IETF.RFC.`5758`.Hash(absent) == .sha256)
         #expect(try IETF.RFC.`5758`.Hash(null) == .sha256)
@@ -77,9 +77,9 @@ extension `IETF.RFC.5758 Tests`.`Hash` {
     func `A hash with other parameters is refused`() throws {
         let identifier = IETF.RFC.`5280`.AlgorithmIdentifier(
             algorithm: [2, 16, 840, 1, 101, 3, 4, 2, 2],
-            parameters: try ISO.`8825`.`Any`(erasing: [1, 2, 3] as ISO.`8824`.ObjectIdentifier)
+            parameters: try ISO.`8825`.`1`.`Any`(erasing: [1, 2, 3] as ISO.`8824`.`1`.ObjectIdentifier)
         )
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5758`.Hash(identifier) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5758`.Hash(identifier) }
     }
 
     @Test(arguments: IETF.RFC.`5758`.Hash.allCases)

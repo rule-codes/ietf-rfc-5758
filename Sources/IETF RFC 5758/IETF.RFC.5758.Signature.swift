@@ -1,5 +1,5 @@
 public import IETF_RFC_5280
-public import ISO_8824
+public import ISO_8824_1
 
 extension IETF.RFC.`5758` {
     @frozen public enum Signature: Hashable, CaseIterable {
@@ -13,14 +13,14 @@ extension IETF.RFC.`5758` {
 }
 
 extension IETF.RFC.`5758`.Signature {
-    static let oidDsaWithSHA224: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 1]
-    static let oidDsaWithSHA256: ISO.`8824`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 2]
-    static let oidEcdsaWithSHA224: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 1]
-    static let oidEcdsaWithSHA256: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 2]
-    static let oidEcdsaWithSHA384: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 3]
-    static let oidEcdsaWithSHA512: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 4]
+    static let oidDsaWithSHA224: ISO.`8824`.`1`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 1]
+    static let oidDsaWithSHA256: ISO.`8824`.`1`.ObjectIdentifier = [2, 16, 840, 1, 101, 3, 4, 3, 2]
+    static let oidEcdsaWithSHA224: ISO.`8824`.`1`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 1]
+    static let oidEcdsaWithSHA256: ISO.`8824`.`1`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 2]
+    static let oidEcdsaWithSHA384: ISO.`8824`.`1`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 3]
+    static let oidEcdsaWithSHA512: ISO.`8824`.`1`.ObjectIdentifier = [1, 2, 840, 10_045, 4, 3, 4]
 
-    public var objectIdentifier: ISO.`8824`.ObjectIdentifier {
+    public var objectIdentifier: ISO.`8824`.`1`.ObjectIdentifier {
         switch self {
         case .dsaWithSHA224: Self.oidDsaWithSHA224
         case .dsaWithSHA256: Self.oidDsaWithSHA256
@@ -44,12 +44,12 @@ extension IETF.RFC.`5758`.Signature {
         IETF.RFC.`5280`.AlgorithmIdentifier(algorithm: objectIdentifier)
     }
 
-    public init(_ identifier: IETF.RFC.`5280`.AlgorithmIdentifier) throws(ISO.`8824`.Error) {
+    public init(_ identifier: IETF.RFC.`5280`.AlgorithmIdentifier) throws(ISO.`8824`.`1`.Error) {
         guard let signature = Self.allCases.first(where: { $0.objectIdentifier == identifier.algorithm }) else {
-            throw ISO.`8824`.Error.invalidASN1Object(reason: "\(identifier.algorithm) is not a signature algorithm of RFC 5758")
+            throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "\(identifier.algorithm) is not a signature algorithm of RFC 5758")
         }
         guard identifier.parameters == nil else {
-            throw ISO.`8824`.Error.invalidASN1Object(reason: "The AlgorithmIdentifier of \(identifier.algorithm) omits its parameters")
+            throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "The AlgorithmIdentifier of \(identifier.algorithm) omits its parameters")
         }
         self = signature
     }
