@@ -58,6 +58,18 @@ extension `IETF.RFC.5758 Tests`.`Signature` {
         #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA384.hash == .sha384)
         #expect(IETF.RFC.`5758`.Signature.dsaWithSHA224.hash == .sha224)
         #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA512.hash == .sha512)
+        #expect(IETF.RFC.`5758`.Signature.dsaWithSHA256.hash == .sha256)
+        #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA224.hash == .sha224)
+    }
+
+    @Test
+    func `Each signature has the identifier that RFC 5758 gives it`() {
+        #expect(IETF.RFC.`5758`.Signature.dsaWithSHA224.objectIdentifier == [2, 16, 840, 1, 101, 3, 4, 3, 1])
+        #expect(IETF.RFC.`5758`.Signature.dsaWithSHA256.objectIdentifier == [2, 16, 840, 1, 101, 3, 4, 3, 2])
+        #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA224.objectIdentifier == [1, 2, 840, 10_045, 4, 3, 1])
+        #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA256.objectIdentifier == [1, 2, 840, 10_045, 4, 3, 2])
+        #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA384.objectIdentifier == [1, 2, 840, 10_045, 4, 3, 3])
+        #expect(IETF.RFC.`5758`.Signature.ecdsaWithSHA512.objectIdentifier == [1, 2, 840, 10_045, 4, 3, 4])
     }
 }
 
@@ -85,5 +97,19 @@ extension `IETF.RFC.5758 Tests`.`Hash` {
     @Test(arguments: IETF.RFC.`5758`.Hash.allCases)
     func `Each hash reads back from its AlgorithmIdentifier`(hash: IETF.RFC.`5758`.Hash) throws {
         #expect(try IETF.RFC.`5758`.Hash(hash.algorithmIdentifier) == hash)
+    }
+
+    @Test
+    func `Each hash has the identifier that RFC 5758 gives it`() {
+        #expect(IETF.RFC.`5758`.Hash.sha224.objectIdentifier == [2, 16, 840, 1, 101, 3, 4, 2, 4])
+        #expect(IETF.RFC.`5758`.Hash.sha256.objectIdentifier == [2, 16, 840, 1, 101, 3, 4, 2, 1])
+        #expect(IETF.RFC.`5758`.Hash.sha384.objectIdentifier == [2, 16, 840, 1, 101, 3, 4, 2, 2])
+        #expect(IETF.RFC.`5758`.Hash.sha512.objectIdentifier == [2, 16, 840, 1, 101, 3, 4, 2, 3])
+    }
+
+    @Test
+    func `An algorithm that is not a hash of RFC 5758 is refused`() {
+        let signature = IETF.RFC.`5758`.Signature.ecdsaWithSHA256.algorithmIdentifier
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5758`.Hash(signature) }
     }
 }
